@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="2xqqq6mtNbjS5BcSkkZKYzcyuNnTK2ojsiz7iKdX">
+
+    <title>MyFitArt</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.23.0/dist/sweetalert2.all.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- Bootstrap CSS and JS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://myfitart.id/assets/fitnessplus/css/select2-custom.css">
+
+    <!-- Scripts -->
+    <link rel="preload" as="style" href="https://myfitart.id/build/assets/app-TCNpmYL_.css" /><link rel="preload" as="style" href="https://myfitart.id/build/assets/app-COhU-367.css" /><link rel="modulepreload" as="script" href="https://myfitart.id/build/assets/app-Cjd_usX2.js" /><link rel="stylesheet" href="https://myfitart.id/build/assets/app-TCNpmYL_.css" /><link rel="stylesheet" href="https://myfitart.id/build/assets/app-COhU-367.css" /><script type="module" src="https://myfitart.id/build/assets/app-Cjd_usX2.js"></script>    <script src="https://www.google.com/recaptcha/api.js?" async defer></script>
+
+    </head>
+<body class="font-sans text-gray-900 antialiased">
+<div class="min-h-screen flex flex-col bg-main-50 dark:bg-mainDark-900">
+    <!-- Header Section -->
+    
+    <!-- Main Content -->
+    <div class="flex-1 flex items-center justify-center p-6">
+                    <div class="w-full max-w-4xl mt-6 px-6 py-4 bg-main-100 dark:bg-mainDark-800 shadow-md overflow-hidden sm:rounded-lg">
+        <div class="flex justify-between items-center mb-6">
+            <div class="flex justify-center flex-1 my-4">
+                <img src="https://myfitart.id/assets/fitnessplus/img/logo/logo.png" alt="SICMA Gym" class="h-8 sm:w-16 w-auto dark:hidden">
+                <img src="https://myfitart.id/assets/fitnessplus/img/logo/logo-dark.png" alt="SICMA Gym" class="h-8 sm:w-16 w-auto dark:block hidden">
+            </div>
+            <button onclick="toggleDarkMode()" class="w-9 h-9 flex items-center justify-center rounded-md border border-main-300 dark:border-mainDark-500 bg-main dark:bg-mainDark-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-main-800 dark:hidden">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white dark:block hidden">
+                    <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                    <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+                </svg>
+            </button>
+            <button onclick="document.getElementById('logout-form').submit()" class="font-semibold bg-red-600 hover:bg-red-700 text-white px-2 py-2 ml-2 rounded text-sm flex items-center gap-2">
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75"/>
+</svg>            </button>
+        </div>
+
+        <div class="text-center mb-6">
+                            <div class="mb-6 rounded-xl border-2 border-main-200 dark:border-mainDark-600 bg-white/90 dark:bg-mainDark-700/90 p-4 shadow-sm transition-colors duration-200">
+                    <div class="flex items-center justify-center">
+                        <div>
+                            <p class="text-sm text-main-700 dark:text-mainDark-200">Membership Status</p>
+                            <h3 class="text-lg font-semibold text-main-900 dark:text-mainDark-50">Active</h3>
+                            <p class="text-xs text-main-600 dark:text-mainDark-300 mt-1">
+                                05 Aug 2025 — 
+                                05 Aug 2026
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-sm text-main-700 dark:text-mainDark-200">
+                        <span class="font-medium">Package:</span>
+                        <span>
+                            1 YEAR
+                            - Fitness Plus Sesetan
+                        </span>
+                    </div>
+                    <div class="mt-2 text-sm text-main-700 dark:text-mainDark-200">
+                        <span class="font-medium">Membership Consultant:</span>
+                        <span>I MADE IRFAN DWICAHYA PUTRA</span>
+                    </div>
+                </div>
+                        <h2 class="text-2xl font-bold text-main-900 dark:text-mainDark-50">Select Scanner</h2>
+            <p class="text-sm text-main-600 dark:text-mainDark-300 mt-2">Choose type and scan QR</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <label class="group cursor-pointer block">
+                <input type="radio" name="type" value="branch" class="sr-only peer" required>
+                <div class="relative p-6 border-2 border-main-200 dark:border-mainDark-600 rounded-xl transition-all duration-200 hover:border-main-400 dark:hover:border-mainDark-400 hover:shadow-lg hover:scale-101 peer-checked:border-main-500 peer-checked:bg-main-50 dark:peer-checked:bg-mainDark-700 peer-checked:shadow-xl peer-checked:scale-105 peer-checked:ring-4 peer-checked:ring-main-200 dark:peer-checked:ring-mainDark-500">
+                    <div class="pr-8">
+                        <h3 class="text-base font-semibold text-main-900 dark:text-white">Branch Check-IN</h3>
+                        <p class="text-xs text-main-500 dark:text-mainDark-400 mt-1">Scan Checkin branch QR</p>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-main-500/0 to-main-600/0 peer-checked:from-main-500/10 peer-checked:to-main-600/5 rounded-xl transition-all duration-300"></div>
+                </div>
+            </label>
+
+            <label class="group cursor-pointer block">
+                <input type="radio" name="type" value="class-schedule-today" class="sr-only peer" required>
+                <div class="relative p-6 border-2 border-main-200 dark:border-mainDark-600 rounded-xl transition-all duration-200 hover:border-main-400 dark:hover:border-mainDark-400 hover:shadow-lg hover:scale-101 peer-checked:border-main-500 peer-checked:bg-main-50 dark:peer-checked:bg-mainDark-700 peer-checked:shadow-xl peer-checked:scale-105 peer-checked:ring-4 peer-checked:ring-main-200 dark:peer-checked:ring-mainDark-500">
+                    <div class="pr-8">
+                        <h3 class="text-base font-semibold text-main-900 dark:text-white">Booking Class</h3>
+                        <p class="text-xs text-main-500 dark:text-mainDark-400 mt-1">Show booking class schedule</p>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-main-500/0 to-main-600/0 peer-checked:from-main-500/10 peer-checked:to-main-600/5 rounded-xl transition-all duration-300"></div>
+                </div>
+            </label>
+
+            <label class="group cursor-pointer block">
+                <input type="radio" name="type" value="class" class="sr-only peer">
+                <div class="relative p-6 border-2 border-main-200 dark:border-mainDark-600 rounded-xl transition-all duration-200 hover:border-main-400 dark:hover:border-mainDark-400 hover:shadow-lg hover:scale-101 peer-checked:border-main-500 peer-checked:bg-main-50 dark:peer-checked:bg-mainDark-700 peer-checked:shadow-xl peer-checked:scale-105 peer-checked:ring-4 peer-checked:ring-main-200 dark:peer-checked:ring-mainDark-500">
+                    <div class="pr-8">
+                        <h3 class="text-base font-semibold text-main-900 dark:text-white">Class Check-IN</h3>
+                        <p class="text-xs text-main-500 dark:text-mainDark-400 mt-1">Check-IN Class after Booked</p>
+                    </div>
+                </div>
+            </label>
+        </div>
+
+            <div class="p-4 bg-main-100 dark:bg-mainDark-800 rounded-lg shadow-md">
+                <div id="reader" style="width:100%; max-width:500px; margin:0 auto;" class="border rounded shadow-sm bg-main-50 dark:bg-mainDark-800"></div>
+
+                <div class="camera-controls mb-4 flex flex-wrap gap-2 justify-center mt-4">
+                    <button id="start-camera" class="font-semibold bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm flex items-center gap-2">
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z"/>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z"/>
+</svg>                        <span>Start Camera</span>
+                    </button>
+                    <button id="stop-camera" class="font-semibold bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded text-sm flex items-center gap-2" disabled>
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M12 18.75H4.5a2.25 2.25 0 0 1-2.25-2.25V9m12.841 9.091L16.5 19.5m-1.409-1.409c.407-.407.659-.97.659-1.591v-9a2.25 2.25 0 0 0-2.25-2.25h-9c-.621 0-1.184.252-1.591.659m12.182 12.182L2.909 5.909M1.5 4.5l1.409 1.409"/>
+</svg>                        <span>Stop Camera</span>
+                    </button>
+                    <button id="switch-camera" class="font-semibold bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm flex items-center gap-2" disabled>
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/>
+</svg>                        <span>Switch Camera</span>
+                    </button>
+                </div>
+                <p id="scan-status" class="text-center mt-3 text-muted">Select type, then start camera to scan...</p>
+                <div id="error-box" class="mt-3 text-center text-sm text-red-600 dark:text-red-400 hidden"></div>
+            </div>
+
+            <!-- Modal for Class Schedule -->
+            <div id="class-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-main-50 dark:bg-mainDark-800">
+                <div class="bg-main dark:bg-mainDark-800 rounded-lg shadow-2xl w-full h-full max-w-none max-h-none p-0 m-0 flex flex-col relative">
+                    <div class="absolute top-4 right-6 flex items-center gap-3 z-10">
+                        <button onclick="toggleDarkMode()" title="Toggle Dark Mode" class="w-9 h-9 flex items-center justify-center rounded-md border border-main-300 dark:border-mainDark-500 bg-main-50 dark:bg-mainDark-700 mr-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-main-800 dark:hidden">
+                                <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white dark:block hidden">
+                                <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                                <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+                            </svg>
+                        </button>
+                        <button onclick="document.getElementById('logout-form').submit()" title="Logout" class="font-semibold bg-red-600 hover:bg-red-700 text-white px-2 py-2 rounded text-sm flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m-6-3h12m0 0l-3-3m3 3l-3 3" />
+                            </svg>
+                        </button>
+                        <button id="close-class-modal" class="text-4xl font-bold text-gray-400 hover:text-red-500">&times;</button>
+                    </div>
+                    <div class="flex flex-col h-full w-full p-8 pt-16">
+                        <h3 class="text-2xl font-bold mb-6 text-main-900 dark:text-white text-center">
+                            Booking Class Schedule -
+                            Fitness Plus Sesetan
+                        </h3>
+                        <div id="class-list" class="flex-1 overflow-y-auto">
+                            <div class="text-center text-gray-500">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <form id="logout-form" action="https://myfitart.id/logout" method="POST" class="hidden">
+            <input type="hidden" name="_token" value="2xqqq6mtNbjS5BcSkkZKYzcyuNnTK2ojsiz7iKdX" autocomplete="off">        </form>
+    </div>
+
+    <style>
+        #reader { min-height: 200px; display: flex; align-items: center; justify-content: center; }
+        #reader>div { width: 100% !important; }
+        .camera-controls button { transition: all 0.2s ease-in-out; }
+        .camera-controls button:hover { transform: translateY(-1px); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .camera-controls button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        #reader.loading::before { content: "📹 Initializing camera..."; display: flex; align-items: center; justify-content: center; width: 100%; height: 200px; color: #6b7280; font-size: 14px; }
+    </style>
+
+    <style>
+        #loading-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; z-index: 50; }
+        #loading-overlay.show { display: flex; align-items: center; justify-content: center; }
+        .loader { width: 60px; height: 60px; border-radius: 50%; border: 5px solid #fff; border-top-color: #3b82f6; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-card { background: #fff; color: #111827; padding: 16px 20px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 12px; }
+        .loading-text { font-weight: 600; }
+    </style>
+
+    <div id="loading-overlay">
+        <div class="loading-card">
+            <div class="loader"></div>
+            <div id="loading-text" class="loading-text">Processing...</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.23.0/dist/sweetalert2.all.min.js"></script>
+    <script src="https://myfitart.id/assets/fitnessplus/js/html5-qrcode.min.js"></script>
+    <script>
+        window.Laravel = window.Laravel || {};
+        window.Laravel.memberId = 60255;
+    </script>
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.contains('dark');
+            if (isDark) {
+                html.classList.remove('dark');
+                html.classList.remove('mainDark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                html.classList.add('mainDark');
+                localStorage.setItem('theme', 'dark');
+            }
+            // Optionally, force mainDark classes on body or modal for extra reliability
+            document.body.classList.toggle('mainDark', html.classList.contains('dark'));
+            const modal = document.getElementById('class-modal');
+            if (modal) modal.classList.toggle('mainDark', html.classList.contains('dark'));
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const statusEl = document.getElementById('scan-status');
+            const startBtn = document.getElementById('start-camera');
+            const stopBtn = document.getElementById('stop-camera');
+            const switchBtn = document.getElementById('switch-camera');
+            const typeRadios = document.querySelectorAll('input[name="type"]');
+            const classModal = document.getElementById('class-modal');
+            const classList = document.getElementById('class-list');
+            const closeClassModal = document.getElementById('close-class-modal');
+
+            let selectedType = null;
+            let html5QrCode = new Html5Qrcode("reader");
+            let availableCameras = [];
+            let currentCameraIndex = 0;
+            let isScanning = false;
+            let submitLock = false;
+            const overlay = document.getElementById('loading-overlay');
+            const overlayText = document.getElementById('loading-text');
+            let lastScanFail = 0;
+
+            // Helper: Show modal
+            function showClassModal() {
+                classModal.classList.remove('hidden');
+                classModal.classList.add('flex');
+            }
+            // Helper: Hide modal
+            function hideClassModal() {
+                classModal.classList.add('hidden');
+                classModal.classList.remove('flex');
+            }
+            closeClassModal.addEventListener('click', hideClassModal);
+            classModal.addEventListener('click', function(e) { if (e.target === classModal) hideClassModal(); });
+
+            // Helper function to format date to d-F-Y
+            function formatDate(dateString) {
+                if (!dateString) return 'N/A';
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return 'N/A';
+                const day = date.getDate();
+                const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+                const month = monthNames[date.getMonth()];
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            // Fetch and show today's classes
+            async function fetchAndShowClasses() {
+                classList.innerHTML = '<div class="text-center text-gray-500">Loading...</div>';
+                let url = 'https://myfitart.id/gym-core/class-schedules/today';
+                // Try to get token from meta tag or window.Laravel object
+                let token = document.querySelector('meta[name="api-token"]')?.getAttribute('content') || '';
+                if (!token && window.Laravel && window.Laravel.apiToken) token = window.Laravel.apiToken;
+                // Fallback: try to use session cookie (for web-guarded routes)
+                let headers = new Headers();
+                headers.append('App-Type', 'member-app');
+                headers.append('app-type', 'member-app'); // for some server environments
+                headers.append('Accept', 'application/json');
+                if (token) headers.append('Authorization', 'Bearer ' + token);
+                try {
+                    // Always send credentials for Sanctum/session auth
+                    const res = await fetch(url, { headers: headers, credentials: 'same-origin' });
+                    if (res.status === 404) throw new Error('The route class-schedules/today could not be found.');
+                    if (res.status === 401) throw new Error('Unauthenticated. Please login or refresh the page.');
+                    if (!res.ok) throw new Error('Failed to load classes');
+                    const data = await res.json();
+                    if (!data || !Array.isArray(data.data) || !data.data.some(cls => cls && typeof cls === 'object' && Object.keys(cls).length > 0)) {
+                        classList.innerHTML = `<div class="text-center text-gray-500">${data.message || 'No classes found for today.'}</div>`;
+                        return;
+                    }
+                    classList.innerHTML = `
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                            ${data.data.map(cls => {
+                                const category = cls.class_branch?.category;
+                                // Check if already booked by member
+                                const isBooked = cls.is_booked === true || cls.is_booked === 1;
+                                return `
+                                    <button class="class-select-btn w-full text-left px-4 py-2 rounded border border-main-200 dark:border-mainDark-600 bg-main-50 dark:bg-mainDark-800 hover:bg-transparent-700 dark:hover:bg-mainDark-700 transition flex items-center gap-3 ${isBooked ? 'active' : 'deactivated'}" data-class-id="${cls.id}">
+                                        <img src="${category?.icon_image || cls.logo || ''}" alt="Logo" class="object-contain rounded" style="background:#000;width:100px;height:100px;">
+                                        <div>
+                                            <div class="font-extrabold text-main-900 dark:text-white flex items-center gap-2">
+                                                ${cls.class_branch?.name || cls.name || 'Class'}
+                                                ${cls.quota ? `(${cls.registered_count}/${cls.quota})` : ''}
+                                                <span class="booked-label" style="display:${isBooked ? 'flex' : 'none'};">BOOKED</span>
+                                            </div>
+                                            <div class="font-semibold text-base text-black-500 dark:text-mainDark-400">Start Booking : ${new Date(cls.start_booking).toLocaleString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</div>
+                                            <div class="font-semibold text-base text-black-500 dark:text-mainDark-400">Running Date : ${new Date(cls.running_date).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</div>
+                                            <div class="font-semibold text-base text-black-500 dark:text-mainDark-400">${cls.start_time || ''} - ${cls.end_time || ''}</div>
+                                            <div class="font-semibold text-danger dark:text-mainDark-100">
+                                                ${cls.employee ? ('Instructor: ' + (cls.employee.nickname || cls.employee.name)) : 'Instructor: -'}
+                                            </div>
+                                        </div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                    // Add click handler for class selection
+                    classList.querySelectorAll('button[data-class-id]').forEach(btn => {
+                        const classId = btn.getAttribute('data-class-id');
+                        const isCurrentlyActive = btn.classList.contains('active');
+                        // Click handler
+                        btn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            // Toggle active/deactivated state
+                            const isNowActive = !btn.classList.contains('active');
+                            // AJAX update/insert
+                            handleClassScheduleDetailAjax(classId, isNowActive);
+                        });
+                    });
+                } catch (e) {
+                    classList.innerHTML = `<div class='text-center text-red-500'>${e.message}</div>`;
+                }
+            }
+
+            typeRadios.forEach(r => {
+                r.addEventListener('change', (e) => {
+                    selectedType = e.target.value;
+                    const eb = document.getElementById('error-box');
+                    eb.classList.add('hidden');
+                    eb.textContent = '';
+                    if (selectedType === 'class-schedule-today') {
+                        statusEl.textContent = 'Loading today\'s class schedule...';
+                        showClassModal();
+                        fetchAndShowClasses();
+                    } else {
+                        statusEl.textContent = `Type selected: ${selectedType}. Click Start Camera to scan.`;
+                    }
+                    console.log('scanner:type_selected', selectedType);
+                });
+            });
+
+            async function requestCameraPermission() {
+                try { const stream = await navigator.mediaDevices.getUserMedia({ video: true }); stream.getTracks().forEach(t => t.stop()); return true; } catch { return false; }
+            }
+
+            async function getCameras() {
+                try { const ok = await requestCameraPermission(); if (!ok) return []; const devices = await Html5Qrcode.getCameras(); availableCameras = devices || []; return availableCameras; } catch { return []; }
+            }
+
+            async function startCamera() {
+                if (!selectedType) { Swal.fire({ icon: 'warning', title: 'Pilih Tipe', text: 'Silakan pilih jenis scanner terlebih dahulu.' }); return; }
+                if (isScanning) return;
+                const readerEl = document.getElementById('reader');
+                readerEl.classList.add('loading');
+                statusEl.textContent = 'Initializing camera...';
+                try {
+                    const cameras = await getCameras();
+                    if (!cameras.length) { readerEl.classList.remove('loading'); statusEl.textContent = 'Tidak ada kamera yang tersedia'; return; }
+                    let cameraIndex = currentCameraIndex;
+                    const back = cameras.findIndex(d => (d.label || '').toLowerCase().includes('back') || (d.label || '').toLowerCase().includes('rear') || (d.label || '').toLowerCase().includes('environment'));
+                    cameraIndex = back !== -1 ? back : 0;
+                    currentCameraIndex = cameraIndex;
+                    const configs = [ { deviceId: { exact: cameras[cameraIndex].id } }, { facingMode: 'environment' }, { facingMode: { exact: 'environment' } }, { facingMode: 'user' }, {} ];
+                    let started = false;
+                    for (const cfg of configs) {
+                        try {
+                            await html5QrCode.start(
+                                cfg,
+                                {
+                                    fps: 15,
+                                    qrbox: { width: 260, height: 260 },
+                                    aspectRatio: 1.7778,
+                                    disableFlip: true,
+                                    formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
+                                    experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+                                },
+                                onScanSuccess,
+                                (errorMessage) => {
+                                    const now = Date.now();
+                                    if (now - lastScanFail > 500) {
+                                        statusEl.textContent = 'Mencari QR…';
+                                        lastScanFail = now;
+                                    }
+                                }
+                            );
+                            started = true; break;
+                        } catch (_) { continue; }
+                    }
+                    if (!started) throw new Error('Gagal memulai kamera');
+                    readerEl.classList.remove('loading');
+                    isScanning = true;
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    switchBtn.disabled = cameras.length <= 1;
+                    statusEl.textContent = `Scanning...`;
+                } catch (e) {
+                    readerEl.classList.remove('loading');
+                    isScanning = false;
+                    Swal.fire({ icon: 'error', title: 'Camera Error', text: e.message || 'Failed to start camera' });
+                    statusEl.textContent = 'Tidak dapat mengakses kamera.';
+                }
+            }
+
+            function stopScanner() {
+                console.log('scanner:stop_requested');
+                if (!isScanning) return Promise.resolve();
+                return html5QrCode.stop().then(() => {
+                    isScanning = false;
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                    switchBtn.disabled = availableCameras.length > 1 ? false : true;
+                    statusEl.textContent = 'Camera stopped.';
+                    console.log('scanner:stop_success');
+                }).catch((err) => {
+                    isScanning = false;
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                    switchBtn.disabled = true;
+                    statusEl.textContent = 'Camera stopped.';
+                    console.error('scanner:stop_error', err);
+                });
+            }
+
+            function onScanSuccess(decodedText) {
+                if (submitLock) return;
+                submitLock = true;
+                stopScanner();
+                const url = "https://myfitart.id/scanner/member";
+                overlayText.textContent = 'Processing scan...';
+                overlay.classList.add('show');
+                console.log('scanner:scan_success', { decodedText, selectedType });
+                console.log('scanner:submit', { endpoint: url, payload: { type: selectedType, qrcode: decodedText } });
+                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || "2xqqq6mtNbjS5BcSkkZKYzcyuNnTK2ojsiz7iKdX";
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrf,
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ type: selectedType, qrcode: decodedText })
+                }).then(async (res) => {
+                    const data = await res.json().catch(() => ({ message: 'Invalid response' }));
+                    if (res.ok) {
+                        Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true });
+                        statusEl.textContent = 'Ready for next scan. Select type and start camera.';
+                        const eb = document.getElementById('error-box');
+                        eb.classList.add('hidden');
+                        eb.textContent = '';
+                        console.log('scanner:submit_success', data);
+                    // } else if (res.status === 419) {
+                    //     Swal.fire({ icon: 'error', title: 'Sesi Kedaluwarsa', text: 'CSRF token tidak valid. Silakan refresh halaman dan coba lagi.' });
+                    //     statusEl.textContent = 'Sesi kedaluwarsa. Muat ulang halaman.';
+                    } else {
+                        Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true });
+                        statusEl.textContent = 'Ready for next scan. Select type and start camera.';
+                        const eb = document.getElementById('error-box');
+                        eb.classList.add('hidden');
+                        eb.textContent = '';
+                        console.log('scanner:submit_success', data);
+                        // Swal.fire({ icon: 'error', title: 'Gagal', text: data.message || 'Terjadi kesalahan' });
+                        // statusEl.textContent = 'Error occurred. Try again.';
+                        // const eb = document.getElementById('error-box');
+                        // eb.textContent = data.message || 'Terjadi kesalahan';
+                        // eb.classList.remove('hidden');
+                        // console.warn('scanner:submit_failed', { status: res.status, data });
+                    }
+                }).catch((error) => {
+                    Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true });
+                    statusEl.textContent = 'Ready for next scan. Select type and start camera.';
+                    const eb = document.getElementById('error-box');
+                    eb.classList.add('hidden');
+                    eb.textContent = '';
+                    console.log('scanner:submit_success', data);
+                    // Swal.fire({ icon: 'error', title: 'Network Error', text: error.message });
+                    // const eb = document.getElementById('error-box');
+                    // eb.textContent = error.message;
+                    // eb.classList.remove('hidden');
+                    // console.error('scanner:network_error', error);
+                }).finally(() => { submitLock = false; overlay.classList.remove('show'); console.log('scanner:submit_finalized'); });
+            }
+
+            // Place this after fetchAndShowClasses and before other functions
+            async function handleClassScheduleDetailAjax(classId, checked) {
+                let memberId = window.Laravel?.memberId || null;
+                if (!memberId || memberId === 'null') {
+                    Swal.fire({ icon: 'error', title: 'No members selected.', text: 'Please select a valid member before updating class schedule detail.' });
+                    return;
+                }
+                // Confirmation before checking/unchecking a class
+                let confirmResult;
+                // Detect theme for custom SweetAlert2 button classes
+                const isDark = document.documentElement.classList.contains('dark');
+                if (checked) {
+                    confirmResult = await Swal.fire({
+                        icon: 'question',
+                        title: 'Confirm Selection',
+                        text: 'Are you sure you want to book this class?',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, book',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                        customClass: {
+                            confirmButton: isDark ? 'swal2-confirm-dark' : 'swal2-confirm-light',
+                            cancelButton: isDark ? 'swal2-cancel-dark' : 'swal2-cancel-light'
+                        }
+                    });
+                    if (!confirmResult.isConfirmed) {
+                        return;
+                    }
+                } else {
+                    confirmResult = await Swal.fire({
+                        icon: 'warning',
+                        title: 'Confirm Deselection',
+                        text: 'Are you sure you want to cancel this class booking?',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, cancel',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                        customClass: {
+                            confirmButton: isDark ? 'swal2-confirm-dark' : 'swal2-confirm-light',
+                            cancelButton: isDark ? 'swal2-cancel-dark' : 'swal2-cancel-light'
+                        }
+                    });
+                    if (!confirmResult.isConfirmed) {
+                        return;
+                    }
+                }
+                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || "2xqqq6mtNbjS5BcSkkZKYzcyuNnTK2ojsiz7iKdX";
+                let url, method, body;
+                if (checked) {
+                    url = "https://myfitart.id/gym-core/class/:id/register-member-single/store".replace(':id', classId);
+                    method = 'POST';
+                    body = JSON.stringify({ member_id: memberId });
+                } else {
+                    url = "https://myfitart.id/gym-core/class/:id/remove-member".replace(':id', classId);
+                    method = 'DELETE';
+                    body = JSON.stringify({ member_id: memberId });
+                }
+                try {
+                    const res = await fetch(url, {
+                        method: method,
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrf,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        credentials: 'same-origin',
+                        body: body
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        // Update UI to reflect the change
+                        const btn = document.querySelector(`button[data-class-id="${classId}"]`);
+                        if (btn) {
+                            if (checked) {
+                                btn.classList.add('active');
+                                btn.classList.remove('deactivated');
+                                const bookedLabel = btn.querySelector('.booked-label');
+                                if (bookedLabel) bookedLabel.style.display = 'flex';
+                            } else {
+                                btn.classList.remove('active');
+                                btn.classList.add('deactivated');
+                                const bookedLabel = btn.querySelector('.booked-label');
+                                if (bookedLabel) bookedLabel.style.display = 'none';
+                            }
+                        }
+                        Swal.fire({ icon: 'success', title: 'Success', text: checked ? 'Class selected!' : 'Class deselected!', timer: 1200, showConfirmButton: false });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Error', text: data.message || 'Failed to update class schedule detail.' });
+                    }
+                } catch (e) {
+                    Swal.fire({ icon: 'error', title: 'Network Error', text: e.message });
+                }
+            }
+
+            startBtn.addEventListener('click', startCamera);
+
+            stopBtn.addEventListener('click', stopScanner);
+
+            switchBtn.addEventListener('click', async () => {
+                if (!availableCameras.length) return;
+                await stopScanner();
+                currentCameraIndex = (currentCameraIndex + 1) % availableCameras.length;
+                await startCamera();
+            });
+        });
+    </script>
+            </div>
+</div>
+</body>
+</html>
+
+<style>
+    .booked-label {
+        display: inline-block;
+        background: #06190d;
+        color: #fff;
+        font-weight: bold;
+        font-size: 0.75rem;
+        padding: 2px 2px;
+        border-radius: 8px;
+        margin-top: 0.2rem;
+        letter-spacing: 1px;
+        vertical-align: middle;
+    }
+
+    .dark .booked-label {
+        display: inline-block;
+        background: #37ff00;
+        color: #000000;
+        font-weight: bold;
+        font-size: 0.75rem;
+        padding: 2px 2px;
+        border-radius: 8px;
+        margin-top: 0.2rem;
+        letter-spacing: 1px;
+        vertical-align: middle;
+    }
+    .class-select-btn.deactivated {
+        background: #fff;
+        border-color: #e5e7eb;
+        opacity: 0.7;
+        filter: grayscale(0.2);
+        transition: background 0.2s, border 0.2s, opacity 0.2s;
+    }
+    .dark .class-select-btn.deactivated {
+        background: #062010;
+        border-color: #334155;
+    }
+    .class-select-btn.active {
+        background: #bedbb9;
+        border-color: #22c55e;
+        opacity: 1;
+        filter: none;
+        box-shadow: 0 0 0 2px #22c55e55;
+        transition: background 0.2s, border 0.2s, opacity 0.2s;
+    }
+    .dark .class-select-btn.active {
+        background: #000000;
+        border-color: #22c55e;
+        box-shadow: 0 0 0 2px #22c55e55;
+    }
+    /* SweetAlert2 theme button styles */
+    .swal2-confirm-light {
+        background-color: #45624e !important;
+        color: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .swal2-cancel-light {
+        background-color: #9e0000 !important;
+        color: #dfdfdf !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .swal2-confirm-dark {
+        background-color: #062010 !important;
+        color: #dfdfdf !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .swal2-cancel-dark {
+        background-color: #9e0000 !important;
+        color: #dfdfdf !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    /* Remove .mainDark modal override, use Tailwind dark:bg-green-900 for modal */
+</style>
