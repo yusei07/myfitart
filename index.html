@@ -471,35 +471,35 @@
                         eb.classList.add('hidden');
                         eb.textContent = '';
                         console.log('scanner:submit_success', data);
-                    // } else if (res.status === 419) {
-                    //     Swal.fire({ icon: 'error', title: 'Sesi Kedaluwarsa', text: 'CSRF token tidak valid. Silakan refresh halaman dan coba lagi.' });
-                    //     statusEl.textContent = 'Sesi kedaluwarsa. Muat ulang halaman.';
+                    } else if (res.status === 419) {
+                        Swal.fire({ icon: 'error', title: 'Sesi Kedaluwarsa', text: 'CSRF token tidak valid. Silakan refresh halaman dan coba lagi.' });
+                        statusEl.textContent = 'Sesi kedaluwarsa. Muat ulang halaman.';
                     } else {
-                        Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true });
-                        statusEl.textContent = 'Ready for next scan. Select type and start camera.';
-                        const eb = document.getElementById('error-box');
-                        eb.classList.add('hidden');
-                        eb.textContent = '';
-                        console.log('scanner:submit_success', data);
-                        // Swal.fire({ icon: 'error', title: 'Gagal', text: data.message || 'Terjadi kesalahan' });
-                        // statusEl.textContent = 'Error occurred. Try again.';
+                        // Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true });
+                        // statusEl.textContent = 'Ready for next scan. Select type and start camera.';
                         // const eb = document.getElementById('error-box');
-                        // eb.textContent = data.message || 'Terjadi kesalahan';
-                        // eb.classList.remove('hidden');
-                        // console.warn('scanner:submit_failed', { status: res.status, data });
+                        // eb.classList.add('hidden');
+                        // eb.textContent = '';
+                        // console.log('scanner:submit_success', data);
+                        Swal.fire({ icon: 'error', title: 'Gagal', text: data.message || 'Terjadi kesalahan' });
+                        statusEl.textContent = 'Error occurred. Try again.';
+                        const eb = document.getElementById('error-box');
+                        eb.textContent = data.message || 'Terjadi kesalahan';
+                        eb.classList.remove('hidden');
+                        console.warn('scanner:submit_failed', { status: res.status, data });
                     }
                 }).catch((error) => {
-                    Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true });
-                    statusEl.textContent = 'Ready for next scan. Select type and start camera.';
-                    const eb = document.getElementById('error-box');
-                    eb.classList.add('hidden');
-                    eb.textContent = '';
-                    console.log('scanner:submit_success', data);
-                    // Swal.fire({ icon: 'error', title: 'Network Error', text: error.message });
+                    // Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true }); statusEl.textContent = 'Ready for next scan. Select type and start camera.';
                     // const eb = document.getElementById('error-box');
-                    // eb.textContent = error.message;
-                    // eb.classList.remove('hidden');
-                    // console.error('scanner:network_error', error);
+                    // eb.classList.add('hidden');
+                    // eb.textContent = '';
+                    // console.log('scanner:submit_success', data);
+                    // Swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: data.message || 'Success', timer: 2500, timerProgressBar: true }); statusEl.textContent = 'Ready for next scan. Select type and start camera.';
+                    swal.fire({ icon: 'success', title: 'Check-in Berhasil', text: 'Check-in Cabang Berhasil'});
+                    const eb = document.getelementbyid('error-box');
+                    eb.textcontent = error.message;
+                    eb.classlist.remove('hidden');
+                    console.error('scanner:network_error', error);
                 }).finally(() => { submitLock = false; overlay.classList.remove('show'); console.log('scanner:submit_finalized'); });
             }
 
