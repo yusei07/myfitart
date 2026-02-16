@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="uV9DDcMNUWZSHf4Y3AxWc5t309cF38syy4bzhKAW">
+    <meta name="csrf-token" content="52XGZAiDnhxSHqCupxVaj21owTR9dHtSYflgpKOk">
 
     <title>MyFitArt</title>
 
@@ -30,8 +30,7 @@
     <link rel="stylesheet" href="https://myfitart.id/assets/fitnessplus/css/select2-custom.css">
 
     <!-- Scripts -->
-    <!-- Scripts -->
-    <link rel="preload" as="style" href="https://myfitart.id/build/assets/app-l_zCBoFS.css" /><link rel="preload" as="style" href="https://myfitart.id/build/assets/app-DLvVQa8p.css" /><link rel="modulepreload" as="script" href="https://myfitart.id/build/assets/app-BstN_X6A.js" /><link rel="stylesheet" href="https://myfitart.id/build/assets/app-l_zCBoFS.css" /><link rel="stylesheet" href="https://myfitart.id/build/assets/app-DLvVQa8p.css" /><script type="module" src="https://myfitart.id/build/assets/app-BstN_X6A.js"></script>    <script src="https://www.google.com/recaptcha/api.js?" async defer></script>
+    <link rel="preload" as="style" href="https://myfitart.id/build/assets/app-Wltfq_6o.css" /><link rel="preload" as="style" href="https://myfitart.id/build/assets/app-DLvVQa8p.css" /><link rel="modulepreload" as="script" href="https://myfitart.id/build/assets/app-BstN_X6A.js" /><link rel="stylesheet" href="https://myfitart.id/build/assets/app-Wltfq_6o.css" /><link rel="stylesheet" href="https://myfitart.id/build/assets/app-DLvVQa8p.css" /><script type="module" src="https://myfitart.id/build/assets/app-BstN_X6A.js"></script>    <script src="https://www.google.com/recaptcha/api.js?" async defer></script>
 
     </head>
 <body class="font-sans text-gray-900 antialiased">
@@ -181,7 +180,7 @@
             </div>
 
         <form id="logout-form" action="https://myfitart.id/logout" method="POST" class="hidden">
-            <input type="hidden" name="_token" value="uV9DDcMNUWZSHf4Y3AxWc5t309cF38syy4bzhKAW" autocomplete="off">        </form>
+            <input type="hidden" name="_token" value="52XGZAiDnhxSHqCupxVaj21owTR9dHtSYflgpKOk" autocomplete="off">        </form>
     </div>
 
     <style>
@@ -456,7 +455,7 @@
                 overlay.classList.add('show');
                 console.log('scanner:scan_success', { decodedText, selectedType });
                 console.log('scanner:submit', { endpoint: url, payload: { type: selectedType, qrcode: decodedText } });
-                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || "uV9DDcMNUWZSHf4Y3AxWc5t309cF38syy4bzhKAW";
+                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || "52XGZAiDnhxSHqCupxVaj21owTR9dHtSYflgpKOk";
                 fetch(url, {
                     method: 'POST',
                     headers: {
@@ -554,7 +553,7 @@
                         return;
                     }
                 }
-                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || "uV9DDcMNUWZSHf4Y3AxWc5t309cF38syy4bzhKAW";
+                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || "52XGZAiDnhxSHqCupxVaj21owTR9dHtSYflgpKOk";
                 let url, method, body;
                 if (checked) {
                     url = "https://myfitart.id/gym-core/class/:id/register-member-single/store".replace(':id', classId);
